@@ -16,8 +16,6 @@ ENV/
 env/
 
 # Environment variables
-.env
-.env.local
 
 # Database
 *.db
