@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Staff - Ristorante</title>
+    <link rel="stylesheet" href="../css/staff.css">
+</head>
+
+<body>
+    <div class="dashboard">
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>L'Elegante Staff</h2>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="nav-link active" data-view="today">Oggi</a></li>
+                    <li><a href="#" class="nav-link" data-view="all">Tutte le prenotazioni</a></li>
+                    <li><a href="#" class="nav-link" data-view="search">Ricerca</a></li>
+                </ul>
+            </nav>
+            <div class="user-info">
+                <p id="staffName">Staff</p>
+                <button id="logoutBtn" class="btn-logout">Logout</button>
+            </div>
+        </aside>
+
+        <main class="content">
+            <header class="content-header">
+                <h1 id="pageTitle">Prenotazioni di Oggi</h1>
+                <div class="header-actions">
+                    <input type="date" id="filterDate" class="date-filter">
+                    <button id="refreshBtn" class="btn btn-secondary">Aggiorna</button>
+                </div>
+            </header>
+
+            <div id="stats" class="stats-grid">
+                <div class="stat-card">
+                    <h3>Prenotazioni Oggi</h3>
+                    <p class="stat-number" id="todayCount">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Confermate</h3>
+                    <p class="stat-number" id="confirmedCount">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>In Attesa</h3>
+                    <p class="stat-number" id="pendingCount">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Completate</h3>
+                    <p class="stat-number" id="completedCount">0</p>
+                </div>
+            </div>
+
+            <div id="bookingsContainer" class="bookings-container">
+                <div class="loading">Caricamento...</div>
+            </div>
+
+            <div id="searchContainer" class="search-container" style="display: none;">
+                <div class="search-box">
+                    <input type="text" id="searchPhone" placeholder="Cerca per telefono">
+                    <button id="searchBtn" class="btn btn-primary">Cerca</button>
+                </div>
+                <div id="searchResults"></div>
+            </div>
+        </main>
+    </div>
+
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Modifica Prenotazione</h2>
+            <form id="editForm">
+                <input type="hidden" id="editBookingId">
+
+                <div class="form-group">
+                    <label>Stato</label>
+                    <select id="editStatus">
+                        <option value="Confermata">Confermata</option>
+                        <option value="In attesa">In attesa</option>
+                        <option value="Completata">Completata</option>
+                        <option value="Cancellata">Cancellata</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Data</label>
+                    <input type="date" id="editDate">
+                </div>
+
+                <div class="form-group">
+                    <label>Orario</label>
+                    <input type="time" id="editTime">
+                </div>
+
+                <div class="form-group">
+                    <label>Ospiti</label>
+                    <input type="number" id="editGuests" min="1">
+                </div>
+
+                <button type="submit" class="btn btn-primary">Salva</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="../js/auth.js"></script>
+    <script src="../js/staff.js"></script>
+</body>
+
+</html>
